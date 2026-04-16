@@ -1,0 +1,159 @@
+/* --- Variables y Base --- */
+:root {
+    --bg-black: #050505;
+    --nvidia-green: #76b900;
+}
+
+body {
+    background-color: var(--bg-black);
+    color: white;
+    font-family: 'Inter', sans-serif;
+}
+
+/* --- HERO SECTION CON GIF --- */
+.hero-section {
+    height: 100vh;
+    /* GIF cinemático de bosque/árboles oscuro */
+    background: linear-gradient(to right, rgba(0,0,0,0.8) 30%, rgba(0,0,0,0.1)), 
+                url('https://i.pinimg.com/originals/9a/06/43/9a0643fe79ad30c670eee443e471cab4.gif') no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* --- ANIMACIONES Y EFECTOS --- */
+.card-line {
+    width: 60px;
+    height: 5px;
+    background-color: var(--nvidia-green);
+    margin-bottom: 25px;
+}
+
+/* Efecto de levitación para imágenes */
+.img-hover-effect {
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    border: 1px solid #222;
+}
+
+.img-hover-effect:hover {
+    transform: translateY(-15px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(118, 185, 0, 0.2) !important;
+    border-color: var(--nvidia-green);
+}
+
+/* Transiciones de sección */
+.section-reveal {
+    opacity: 0; /* Se activa con el script JS */
+    transition: all 1s ease-out;
+}
+
+/* --- BOTONES (Estilo NVIDIA) --- */
+.btn-primary {
+    background-color: var(--nvidia-green) !important;
+    border: none !important;
+    color: black !important;
+    font-weight: 900;
+    border-radius: 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-outline-green {
+    border: 1px solid var(--nvidia-green);
+    color: var(--nvidia-green);
+    border-radius: 0;
+    font-weight: 700;
+}
+
+/* Ajuste para que las imágenes no se peguen en móvil */
+@media (max-width: 768px) {
+    .row {
+        text-align: center;
+    }
+    .card-line {
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+/* --- Arreglo de recuadros y legibilidad --- */
+.card, .info-card {
+    background-color: #101010 !important; /* Gris casi negro sólido */
+    border: 1px solid #333 !important;
+    border-radius: 0 !important;
+    color: white !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+}
+
+/* Arreglo para los campos de texto dentro de los cuadros */
+.form-control, .form-select {
+    background-color: #1a1a1a !important;
+    border: 1px solid #444 !important;
+    color: white !important;
+    border-radius: 0 !important;
+}
+
+/* Arreglo para tablas en el dashboard */
+.table-dark {
+    --bs-table-bg: #101010 !important;
+    background-color: #101010 !important;
+}
+
+/* Asegurar que la barra de navegación sea opaca */
+.navbar {
+    background-color: rgba(0, 0, 0, 0.95) !important;
+}
+/* --- Outline Verde y Animaciones --- */
+
+/* 1. Aplicar el borde verde y preparar la transición */
+.card, .info-card {
+    border: 1px solid #76b900 !important; /* El outline verde de NVIDIA */
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1) !important;
+}
+
+/* 2. Animación de "Glow" (brillo) y elevación al pasar el mouse */
+.card:hover, .info-card:hover {
+    
+    box-shadow: 0 0 20px rgba(118, 185, 0, 0.4) !important; /* Resplandor verde */
+    border-color: #8ce000 !important; /* Verde más brillante al hover */
+}
+
+/* 3. Animación de aparición suave al cargar la página */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Aplicar la animación a los contenedores principales */
+.card, .info-card, .hero-section .container {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+/* Estilos extra para el Dashboard Completo */
+.chat-box {
+    background: #080808;
+    border: 1px solid #222;
+    padding: 10px;
+}
+
+.chat-box::-webkit-scrollbar {
+    width: 5px;
+}
+
+.chat-box::-webkit-scrollbar-thumb {
+    background: var(--nvidia-green);
+}
+
+.badge {
+    border-radius: 0;
+    letter-spacing: 1px;
+}
+
+/* Efecto para que los renglones de la tabla resalten más al pasar el mouse */
+.table-hover tbody tr:hover {
+    background-color: rgba(118, 185, 0, 0.05) !important;
+}
